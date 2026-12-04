@@ -1,4 +1,6 @@
 
+#include <iostream>
+
 #include "RPN.hpp"
 
 int main(int argc, char** argv)
@@ -8,6 +10,16 @@ int main(int argc, char** argv)
     std::cerr << "ERROR: please provide exactly one argument\n";
     return 1;
   }
-  RPN rpn;
-  return (rpn.calculate(argv[1]));
+
+  try
+  {
+    std::cout << calculate(argv[1]) << '\n';
+  }
+  catch (const std::exception& e)
+  {
+    std::cerr << "ERROR: " << e.what() << '\n';
+    return 1;
+  }
+
+  return (0);
 }
